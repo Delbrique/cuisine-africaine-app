@@ -1,5 +1,5 @@
 // src/App.js
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import { Button } from '@mui/material';
 import { ThemeProvider, useColorScheme } from '@mui/material/styles';
@@ -10,6 +10,7 @@ import theme from './theme/theme';
 import { AuthProvider, PublicOnly, RequireAuth } from './auth/AuthContext';
 import { ConfirmProvider } from './components/ui';
 import SplashScreen from './components/SplashScreen';
+import IntroSplash from './components/IntroSplash';
 import { applyUpdate } from './serviceWorkerRegistration';
 import Seo from './components/Seo';
 
@@ -50,26 +51,29 @@ function UpdateNotifier() {
   return null;
 }
 
-/** Aligne la couleur de la barre d'état (PWA) sur le thème choisi. */
-function ThemeColorSync() {
+/** Aligne la couleur de la barre d'état (PWA) sur le thème choisi (en pause pendant l'intro). */
+function ThemeColorSync({ paused }) {
   const { colorScheme } = useColorScheme();
   useEffect(() => {
-    if (!colorScheme) return;
+    if (!colorScheme || paused) return;
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       m.setAttribute('content', colorScheme === 'dark' ? '#1A120D' : '#C2461A');
       m.removeAttribute('media');
     });
-  }, [colorScheme]);
+  }, [colorScheme, paused]);
   return null;
 }
 
 function App() {
+  // Intro « braise » : une fois par chargement de page (pas à chaque navigation ni Suspense).
+  const [showIntro, setShowIntro] = useState(true);
   return (
     // Thème clair par défaut (même si le téléphone est en mode sombre) ; le sombre reste au choix.
     // Nouvelle clé de stockage : tout le monde repart sur le clair une fois.
     <ThemeProvider theme={theme} defaultMode="light" modeStorageKey="libiyo-theme">
       <CssBaseline enableColorScheme />
-      <ThemeColorSync />
+      <ThemeColorSync paused={showIntro} />
+      {showIntro && <IntroSplash onDone={() => setShowIntro(false)} />}
       <SnackbarProvider
         maxSnack={3}
         autoHideDuration={3500}

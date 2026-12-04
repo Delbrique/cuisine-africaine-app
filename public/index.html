@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="booting">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,7 +41,7 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <meta name="theme-color" content="#C2461A" />
+    <meta name="theme-color" content="#1F1410" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -52,10 +52,12 @@
     <style>
       /* Écran de démarrage affiché avant le chargement de React */
       html, body { background: #FBF5EC; }
+      /* Pendant le démarrage : fond sombre de l'intro (IntroSplash retire la classe « booting »). */
+      html.booting, html.booting body { background: #1F1410; }
       #boot {
         position: fixed; inset: 0; display: flex; flex-direction: column;
         align-items: center; justify-content: center; gap: 18px;
-        font-family: system-ui, sans-serif; color: #A9370F;
+        font-family: system-ui, sans-serif; color: #FFF3E0; background: #1F1410;
       }
       #boot img { width: 88px; height: 88px; animation: boot 1.6s ease-in-out infinite; }
       #boot span { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
